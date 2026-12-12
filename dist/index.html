@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5b2bf5">
+  <meta name="description" content="Censureer ongewenste expliciete foto's lokaal en zet er een duidelijke, grappige grens op.">
+  <title>NopeScope — maak van ongewenst beeld een duidelijke nee</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="NopeScope home">
+      <span class="brand-mark" aria-hidden="true">N!</span>
+      <span>NopeScope</span>
+    </a>
+    <div class="privacy-pill"><span aria-hidden="true">●</span> Blijft op je apparaat</div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow">ONGEVRAAGD BEELD? GEVRAAGDE GRENS.</div>
+      <h1 id="page-title">Maak van een <span>ongewenste pic</span> een glasheldere nope.</h1>
+      <p>Upload, censureer en zet er een grappige maar duidelijke boodschap op. Geen account, geen cloud, geen anatomieles.</p>
+    </section>
+
+    <section class="studio" aria-label="Censureerstudio">
+      <div class="workspace">
+        <div id="emptyState" class="empty-state">
+          <div class="nope-orbit" aria-hidden="true">
+            <div class="orbit-ring"></div>
+            <div class="nope-card">NOPE</div>
+          </div>
+          <h2>Drop de foto. Wij regelen de balk.</h2>
+          <p>De afbeelding wordt alleen in deze browser verwerkt.</p>
+          <label class="upload-button" for="fileInput">Kies een afbeelding</label>
+          <input id="fileInput" type="file" accept="image/*" hidden>
+          <span class="file-note">JPG, PNG of WEBP · max. 20 MB</span>
+        </div>
+
+        <div id="editorState" class="editor-state" hidden>
+          <div class="canvas-shell">
+            <canvas id="canvas" aria-label="Voorvertoning van de gecensureerde afbeelding"></canvas>
+            <div class="drag-hint">Sleep het schild naar de juiste plek</div>
+          </div>
+          <div class="editor-actions">
+            <label class="text-button" for="replaceInput">Andere foto</label>
+            <input id="replaceInput" type="file" accept="image/*" hidden>
+            <button id="resetButton" class="text-button" type="button">Opnieuw</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="controls" aria-label="Instellingen">
+        <div class="control-section">
+          <div class="section-label">CENSORSTIJL</div>
+          <div class="segmented" role="radiogroup" aria-label="Censorstijl">
+            <button class="style-choice active" type="button" data-style="pixel" aria-pressed="true"><span class="pixel-icon" aria-hidden="true"></span>Pixel</button>
+            <button class="style-choice" type="button" data-style="bar" aria-pressed="false"><span class="bar-icon" aria-hidden="true"></span>Balk</button>
+            <button class="style-choice" type="button" data-style="emoji" aria-pressed="false"><span aria-hidden="true">🛑</span>Sticker</button>
+          </div>
+        </div>
+
+        <div class="control-section">
+          <label class="label-row" for="sizeRange"><span>FORMAAT SCHILD</span><output id="sizeValue">30%</output></label>
+          <input id="sizeRange" type="range" min="14" max="55" value="30">
+        </div>
+
+        <div class="control-section">
+          <label class="section-label" for="messageSelect">DE BOODSCHAP</label>
+          <div class="select-wrap">
+            <select id="messageSelect">
+              <option>Niet besteld. Wel geretourneerd.</option>
+              <option>Mijn inbox is geen anatomieles.</option>
+              <option>Consent ontbreekt. Afbeelding ook bijna.</option>
+              <option>Ongevraagd? Ongeopend retour.</option>
+              <option>Deze content heeft mijn grenzen niet gelezen.</option>
+              <option value="custom">Schrijf mijn eigen tekst…</option>
+            </select>
+          </div>
+          <textarea id="customMessage" rows="3" maxlength="110" placeholder="Typ je eigen korte boodschap" hidden></textarea>
+        </div>
+
+        <div class="control-section tone-section">
+          <span class="section-label">LOOK</span>
+          <div class="swatches" role="radiogroup" aria-label="Kleurthema">
+            <button class="swatch active" type="button" data-color="#6537f5" style="--swatch:#6537f5" aria-label="Paars" aria-pressed="true"></button>
+            <button class="swatch" type="button" data-color="#ff4f8b" style="--swatch:#ff4f8b" aria-label="Roze" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-color="#ff7a00" style="--swatch:#ff7a00" aria-label="Oranje" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-color="#0c9b73" style="--swatch:#0c9b73" aria-label="Groen" aria-pressed="false"></button>
+          </div>
+        </div>
+
+        <button id="downloadButton" class="download-button" type="button" disabled>Download mijn nope</button>
+        <button id="shareButton" class="share-button" type="button" disabled>Deel gecensureerde versie</button>
+        <p id="status" class="status" role="status" aria-live="polite">Upload eerst een afbeelding.</p>
+      </aside>
+    </section>
+
+    <section class="how-it-works" aria-labelledby="how-title">
+      <div>
+        <div class="eyebrow">KLEINE TOOL, DUIDELIJKE GRENS</div>
+        <h2 id="how-title">Jij bepaalt wat zichtbaar blijft.</h2>
+      </div>
+      <ol>
+        <li><span>01</span><strong>Upload lokaal</strong><p>Je foto wordt niet verstuurd of opgeslagen.</p></li>
+        <li><span>02</span><strong>Sleep & censureer</strong><p>Plaats het schild en kies je stijl.</p></li>
+        <li><span>03</span><strong>Zet je grens</strong><p>Download met jouw boodschap erop.</p></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <span>NopeScope · grenzen, maar dan met vormgeving</span>
+    <span>Verwijder het origineel daarna ook van je apparaat.</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
