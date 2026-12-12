@@ -30,3 +30,10 @@ Er worden geen foto's naar een server geüpload.
 ## Projectstructuur
 
 De statische app staat in `dist/`. GitHub Actions publiceert die map automatisch naar GitHub Pages.
+
+
+## Copyright en verantwoord gebruik
+
+© 2026 NopeScope. Alle rechten voorbehouden. Je mag de app downloaden en persoonlijk, niet-commercieel gebruiken volgens het [Fair Use & Verantwoord Gebruik-beleid](https://john91aa-ship-it.github.io/nopescope/fair-use.html).
+
+Dit beleid geeft geen rechten op afbeeldingen van derden en is geen juridisch advies.
