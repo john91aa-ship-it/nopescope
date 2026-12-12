@@ -350,3 +350,12 @@ shareButton.addEventListener('click', async () => {
 });
 
 window.addEventListener('beforeunload', () => { if (state.objectUrl) URL.revokeObjectURL(state.objectUrl); });
+
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      // De app blijft volledig bruikbaar wanneer offline caching niet beschikbaar is.
+    });
+  });
+}
